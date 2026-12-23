@@ -45,8 +45,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd9a0;outline-offse
 form{display:flex;gap:8px;max-width:420px;margin:auto}
 input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9b98a;border-radius:10px;background:#fffaf1;color:#2a1d10}
 form button{font:inherit;font-weight:700;border:0;cursor:pointer;background:#ffcf87;color:#2a1908;padding:12px 18px;border-radius:10px}
-#texto .idioma,#panel .idioma{font:inherit;font-size:14px;color:#ffdda6;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 14px}
-#panel .idioma{padding:8px 14px 0}.encendido #id1{visibility:hidden}
+#texto .idioma,#panel .idioma,#panel .enlace{font:inherit;font-size:14px;color:#ffdda6;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 14px}
+#panel .idioma,#panel .enlace{padding:8px 14px 0}.encendido #id1{visibility:hidden}
 #aviso{font-size:14px;margin-top:6px;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
@@ -64,22 +64,22 @@ form button{font:inherit;font-weight:700;border:0;cursor:pointer;background:#ffc
   <div id="saludo" aria-live="polite"><h1 id="titulo"></h1><p id="deseo"></p></div></div>
 <section id="panel"><label for="nombre" id="lNombre"></label>
   <form><input id="nombre" maxlength="24" autocomplete="given-name" required><button id="enviar"></button></form>
-  <p id="aviso" role="status"></p><button class="idioma" type="button"></button></section>
+  <p id="aviso" role="status"></p><button class="enlace" id="copiar" type="button"></button><button class="idioma" type="button"></button></section>
 <script>
 const LUCES=/*BULBS*/[[0.86,0.738],[0.169,0.725],[0.217,0.738],[0.326,0.753],[0.478,0.747],[0.68,0.748],[0.822,0.729],[0.845,0.721],[0.174,0.7],[0.175,0.707],[0.296,0.716],[0.402,0.724],[0.581,0.718],[0.709,0.71],[0.82,0.696],[0.802,0.681],[0.214,0.684],[0.289,0.685],[0.392,0.691],[0.525,0.695],[0.672,0.689],[0.79,0.675],[0.816,0.667],[0.214,0.656],[0.251,0.666],[0.345,0.667],[0.487,0.671],[0.607,0.669],[0.732,0.66],[0.779,0.644],[0.246,0.635],[0.233,0.636],[0.328,0.642],[0.443,0.64],[0.571,0.647],[0.697,0.639],[0.749,0.633],[0.226,0.623],[0.301,0.626],[0.365,0.624],[0.525,0.625],[0.641,0.615],[0.741,0.611],[0.747,0.603],[0.243,0.595],[0.279,0.599],[0.343,0.602],[0.472,0.599],[0.601,0.602],[0.674,0.595],[0.757,0.594],[0.274,0.585],[0.253,0.58],[0.336,0.58],[0.427,0.58],[0.553,0.579],[0.641,0.584],[0.725,0.574],[0.725,0.576],[0.269,0.563],[0.309,0.569],[0.38,0.559],[0.487,0.567],[0.59,0.56],[0.689,0.558],[0.727,0.559],[0.306,0.552],[0.3,0.544],[0.38,0.54],[0.458,0.547],[0.579,0.543],[0.651,0.541],[0.708,0.541],[0.32,0.528],[0.355,0.524],[0.416,0.532],[0.52,0.522],[0.629,0.521],[0.68,0.523],[0.677,0.519],[0.322,0.51],[0.339,0.514],[0.394,0.513],[0.482,0.512],[0.577,0.507],[0.641,0.51],[0.666,0.503],[0.321,0.495],[0.341,0.501],[0.384,0.489],[0.468,0.494],[0.533,0.492],[0.631,0.495],[0.668,0.493],[0.676,0.494],[0.347,0.482],[0.373,0.481],[0.438,0.476],[0.515,0.473],[0.593,0.474],[0.629,0.475],[0.653,0.476],[0.359,0.465],[0.378,0.459],[0.409,0.459],[0.481,0.455],[0.558,0.454],[0.61,0.456],[0.633,0.455],[0.376,0.454],[0.37,0.448],[0.398,0.451],[0.466,0.445],[0.525,0.448],[0.579,0.442],[0.614,0.444],[0.637,0.449],[0.381,0.437],[0.399,0.437],[0.453,0.433],[0.511,0.431],[0.558,0.422],[0.598,0.427],[0.612,0.427],[0.398,0.421],[0.399,0.419],[0.441,0.419],[0.49,0.411],[0.529,0.417],[0.574,0.41],[0.604,0.413],[0.604,0.416],[0.403,0.404],[0.407,0.406],[0.44,0.401],[0.477,0.395],[0.513,0.396],[0.552,0.395],[0.587,0.402],[0.594,0.401],[0.421,0.399],[0.413,0.387],[0.428,0.385],[0.462,0.381],[0.504,0.381],[0.536,0.382],[0.568,0.387],[0.584,0.384],[0.576,0.383],[0.429,0.378],[0.44,0.373],[0.46,0.373],[0.487,0.373],[0.515,0.371],[0.545,0.364],[0.561,0.373],[0.57,0.368],[0.444,0.366],[0.442,0.358],[0.46,0.353],[0.481,0.355],[0.504,0.359],[0.532,0.357],[0.546,0.351],[0.556,0.356],[0.543,0.36]], SW=/*SW*/[.5124,.901];
 const $=i=>document.getElementById(i),B=document.body,q=new URLSearchParams(location.search);
 const T={es:{quien:n=>n?n+' te ha dejado una luz por encender':'Aquí falta un poco de luz',toca:'Dale al interruptor',b:'Encender las luces',
   h:'Feliz Navidad y próspero Año Nuevo',d:['',' te desea las mejores navidades y un año nuevo todavía mejor'],s:'Las mejores navidades y un año nuevo todavía mejor',
-  l:'Envía esta felicitación con tu nombre',o:'Català',ph:'Tu nombre',e:'Enviar',m:'He dejado una luz por encender para ti ✨\nDale al interruptor 👇',ok:'Copiado. Pégalo en WhatsApp.',no:'Funcionará cuando la página esté publicada.'},
+  l:'Envía esta felicitación con tu nombre',o:'Català',ph:'Tu nombre',e:'WhatsApp',c:'Copiar mensaje',m:'He dejado una luz por encender para ti ✨\nDale al interruptor 👇',ok:'Copiado. Pégalo en WhatsApp.',no:'Funcionará cuando la página esté publicada.'},
  ca:{quien:n=>n?n+' t’ha deixat un llum per encendre':'Aquí falta una mica de llum',toca:'Prem l’interruptor',b:'Encendre els llums',
   h:'Bon Nadal i feliç Any Nou',d:['',' et desitja el millor Nadal i un any nou encara millor'],s:'El millor Nadal i un any nou encara millor',
-  l:'Envia aquesta felicitació amb el teu nom',o:'Castellano',ph:'El teu nom',e:'Enviar',m:'He deixat un llum per encendre per a tu ✨\nPrem l’interruptor 👇',ok:'Copiat. Enganxa-ho al WhatsApp.',no:'Funcionarà quan la pàgina estigui publicada.'}};
+  l:'Envia aquesta felicitació amb el teu nom',o:'Castellano',ph:'El teu nom',e:'WhatsApp',c:'Copiar missatge',m:'He deixat un llum per encendre per a tu ✨\nPrem l’interruptor 👇',ok:'Copiat. Enganxa-ho al WhatsApp.',no:'Funcionarà quan la pàgina estigui publicada.'}};
 let L=q.get('l')==='ca'||(q.get('l')!=='es'&&/\/nadal(\.html)?$/.test(location.pathname))?'ca':'es',t=T[L];
 const suelto=[...q].find(([k,v])=>v===''&&k!=='de'&&k!=='l'),de=(q.get('de')||(suelto?suelto[0]:'')).trim().slice(0,24);
 function saludo(){$('titulo').textContent=t.h;$('deseo').textContent='';if(de){const b=document.createElement('b');b.textContent=de;$('deseo').append(b,t.d[1])}else $('deseo').textContent=t.s}
 function textos(){t=T[L];document.documentElement.lang=L;document.title=L==='ca'?'Encén el Nadal ✨':'Enciende la Navidad ✨';
   $('quien').textContent=t.quien(de);$('toca').textContent=t.toca;$('boton').setAttribute('aria-label',t.b);$('aviso').textContent='';
-  $('lNombre').textContent=t.l;$('nombre').placeholder=t.ph;$('enviar').textContent=t.e;
+  $('lNombre').textContent=t.l;$('nombre').placeholder=t.ph;$('enviar').textContent=t.e;$('copiar').textContent=t.c;
   for(const b of document.querySelectorAll('.idioma')){b.textContent=t.o;b.lang=L==='ca'?'es':'ca'}
   if(B.classList.contains('fin'))saludo()}
 textos();for(const b of document.querySelectorAll('.idioma'))b.onclick=()=>{L=L==='ca'?'es':'ca';textos()};
@@ -108,11 +108,11 @@ $('boton').onclick=()=>{if(B.classList.contains('encendido'))return;clic();if(na
   setTimeout(()=>{B.classList.add('fin');if(!quieto){vivo=true;requestAnimationFrame(late)}
     saludo()},quieto?50:2300);
   setTimeout(()=>$('panel').classList.add('ver'),quieto?400:5200)};
-document.querySelector('form').onsubmit=async e=>{e.preventDefault();const n=$('nombre').value.trim();if(!n)return;
+function mensaje(){const n=$('nombre').value.trim();if(!n){$('nombre').focus();$('nombre').reportValidity();return}
   if(!location.protocol.startsWith('http')){$('aviso').textContent=t.no;return}
-  const u=location.origin+location.pathname.replace(/[^/]*$/,'')+(L==='ca'?'nadal':'')+'?'+encodeURIComponent(n);
-  if(navigator.share){try{await navigator.share({text:t.m,url:u});return}catch(r){if(r.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(t.m+'\n'+u);$('aviso').textContent=t.ok}catch{$('aviso').textContent=u}};
+  return t.m+'\n'+location.origin+location.pathname.replace(/[^/]*$/,'')+(L==='ca'?'nadal':'')+'?'+encodeURIComponent(n)}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const m=mensaje();if(!m)return;const u='https://wa.me/?text='+encodeURIComponent(m);if(!window.open(u,'_blank'))location.href=u};
+$('copiar').onclick=async()=>{const m=mensaje();if(!m)return;try{await navigator.clipboard.writeText(m);$('aviso').textContent=t.ok}catch{$('aviso').textContent=m}};
 </script>
 </body>
 </html>
